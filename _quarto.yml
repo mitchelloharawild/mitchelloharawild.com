@@ -1,5 +1,8 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "!blog/*/social*.md"
   resources:
     - CNAME
 

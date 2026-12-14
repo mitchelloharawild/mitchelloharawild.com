@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>obs-sidestep explainer</title>
+<style>
+@font-face { font-family: "Cabin"; font-weight: 600; font-display: block; src: url(fonts/Cabin-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: "Cabin"; font-weight: 700; font-display: block; src: url(fonts/Cabin-Bold.woff2) format("woff2"); }
+@font-face { font-family: "PT Sans"; font-weight: 400; font-display: block; src: url(fonts/PTSans-Regular.woff2) format("woff2"); }
+
+:root {
+  --navy: #2b3590; --orange: #fbac27; --lavender: #c3c9f2; --ghost: #8d96d6;
+  --line: #d9dcef; --axis: #b9bfe6; --grey: #4a4a4a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #e9e9ee; overflow: hidden; }
+body { font-family: "Cabin", system-ui, sans-serif; }
+
+/* ---------- stage: fixed 1920×1080, scaled to fit ---------- */
+#viewport { position: absolute; inset: 0; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fff;
+  overflow: hidden; transform-origin: 0 0; }
+/* the slide is drawn in storyboard units (394×219) and scaled ×4.873 */
+.slide { position: absolute; left: 0; top: 6.43px; width: 394px; height: 219px;
+  transform: scale(4.873); transform-origin: 0 0; background: #fff; }
+
+/* ---------- slide elements, in storyboard units ---------- */
+.abs { position: absolute; margin: 0; }
+.heading { font-family: "Cabin", sans-serif; font-weight: 700; color: var(--navy); line-height: 1.05;
+  letter-spacing: -0.01em; white-space: nowrap; }
+.heading .w { display: inline-block; }
+.rule { width: 44px; height: 4px; border-radius: 2px; background: var(--orange); }
+.tline { height: 9px; border-radius: 5px; background: var(--line); }
+.kicker { display: flex; align-items: center; gap: 5px; }
+.kicker img { width: 17px; height: 17px; display: block; }
+.kicker { font-family: "Cabin", sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+.wordmark { font-family: "Cabin", sans-serif; font-weight: 700; font-size: 44px; line-height: 1;
+  letter-spacing: -.015em; color: #000; white-space: nowrap; }
+.desc { font-family: "PT Sans", sans-serif; font-weight: 400; font-size: 21px; color: var(--grey); white-space: nowrap; }
+.repo { font-family: "Cabin", sans-serif; font-weight: 600; font-size: 13px; color: var(--grey); white-space: nowrap; }
+svg.chart { overflow: visible; }
+svg.chart .bar { transform-box: fill-box; transform-origin: 50% 100%; }
+svg.overlay { position: absolute; left: 0; top: 0; width: 394px; height: 219px; overflow: visible; pointer-events: none; }
+.arc-label { font-family: "Cabin", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .06em;
+  fill: var(--navy); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+
+/* camera and ghost: 72×83 units, positioned with transform from the slide origin */
+.hex { position: absolute; left: 0; top: 0; width: 72px; height: 83px; overflow: visible; transform-origin: 50% 50%; }
+.camera { filter: drop-shadow(0 6px 8px rgba(43,53,144,.3)); }
+
+/* cross-fade layer for the loop seam */
+.fade-layer { z-index: 2; pointer-events: none; }
+
+/* replay (end card only, not in ?clean) */
+.replay { position: absolute; left: 300px; top: 160px; height: 24px; padding: 0 10px 0 8px; margin: 0;
+  display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--lavender); border-radius: 12px;
+  background: #fff; color: var(--navy); font: 600 11px/1 "Cabin", sans-serif; letter-spacing: .02em; cursor: pointer; }
+.replay svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.replay:hover { background: #f1f2fb; border-color: var(--ghost); }
+.replay:focus-visible { outline: 1.5px solid var(--navy); outline-offset: 1px; }
+
+/* ---------- controls: overlaid on the stage's bottom edge ---------- */
+#controls { position: absolute; pointer-events: none; color: var(--navy); font-family: "Cabin", sans-serif; }
+#controls > * { pointer-events: auto; position: absolute; bottom: 6px; }
+#controls button { appearance: none; border: 0; background: transparent; color: var(--navy);
+  min-width: 44px; height: 44px; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
+#controls button:focus-visible { outline: 2px solid var(--navy); outline-offset: -4px; border-radius: 22px; }
+#play { left: 6px; border-radius: 22px; }
+#play::before { content: ""; position: absolute; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,.9); box-shadow: 0 0 0 1.5px var(--lavender); transition: box-shadow .15s; }
+#play:hover::before { box-shadow: 0 0 0 1.5px var(--ghost); }
+#play svg { position: relative; width: 16px; height: 16px; fill: currentColor; }
+#dots { left: 50%; transform: translateX(-50%); display: flex; }
+#dots button { min-width: 20px; width: auto; padding: 0 3px; }
+#dots i { display: block; position: relative; width: 8px; height: 8px; border-radius: 4px; overflow: hidden;
+  background: var(--lavender); transition: width .25s cubic-bezier(.22,1,.36,1), background .15s; }
+#dots button.done i { background: var(--navy); }
+#dots button[aria-current="step"] i { width: 30px; }
+#dots i b { position: absolute; inset: 0; background: var(--navy); transform-origin: 0 50%; transform: scaleX(0); }
+#dots button:hover i { background: var(--ghost); }
+#dots button.done:hover i { background: var(--navy); }
+#count { right: 14px; height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 14px;
+  font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+#count .of { color: var(--ghost); }
+
+/* ?clean: stage only, no controls, no cursor */
+.clean #controls { display: none; }
+.clean, .clean * { cursor: none !important; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage" role="region" aria-label="obs-sidestep: the camera hexagon moves off slide content, hides when there is no room, and returns to its preferred corner."></div></div>
+
+<nav id="controls" aria-label="Explainer playback">
+  <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="play-icon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <div id="dots" role="group" aria-label="Jump to slide"></div>
+  <span id="count" aria-live="polite"></span>
+</nav>
+
+<script>
+(() => {
+"use strict";
+
+/* =====================================================================
+   Geometry and data. All slide coordinates are storyboard units on a
+   394×219 slide; the slide element is scaled ×4.873 to fill 1920 px.
+   ===================================================================== */
+const HEX = "M52 2 L102 31 L102 89 L52 118 L2 89 L2 31 Z";
+const POS = { BR: [306, 116], TR: [306, 12] };
+const EASE_OUT = "cubic-bezier(.22,1,.36,1)";
+const EASE_IN_OUT = "cubic-bezier(.65,0,.35,1)"; // ease-in-out cubic
+
+// The beats, one per slide. `camera` is the camera's state on entry.
+const BEATS = [
+  { id: "rest",     label: "That’s you",  dur: 4000, slide: "s1", camera: null },
+  { id: "sidestep", label: "sidestep!",   dur: 5500, slide: "s2", camera: { at: "BR" } },
+  { id: "hide",     label: "Hide",        dur: 3500, slide: "s4", camera: { at: "TR" } },
+  { id: "return",   label: "Return",      dur: 3500, slide: "s5", camera: null },
+  { id: "end",      label: "End card",    dur: 4500, slide: "s6", camera: { at: "BR" } },
+];
+const N = BEATS.length, LAST = N - 1;
+const STARTS = BEATS.reduce((a, b, i) => (a.push(i ? a[i - 1] + BEATS[i - 1].dur : 0), a), []);
+const TOTAL = STARTS[LAST] + BEATS[LAST].dur;
+const CROSSFADE = 200;
+
+const SLIDES = {
+  s1: [
+    { t: "heading", x: 22, y: 20, size: 28, text: "Here’s your slide." },
+    { t: "rule", x: 22, y: 58 },
+    { t: "lines", x: 22, y: 78, w: 250, fr: [.9, .75, .85, .6, .8, .5] },
+  ],
+  s2: [
+    { t: "heading", x: 22, y: 20, size: 26, text: "Now you’re in the way." },
+    { t: "rule", x: 22, y: 58 },
+    { t: "lines", x: 22, y: 80, w: 130, fr: [.95, .7, .85, .6, .75, .9] },
+    { t: "bars", x: 168, y: 108, w: 206, h: 92, vals: [45, 70, 55, 92, 78, 62] },
+  ],
+  s4: [
+    { t: "heading", x: 22, y: 16, size: 28, text: "No room at all?" },
+    { t: "heading", x: 22, y: 50, size: 27, text: "It steps aside until there is." },
+    { t: "lines", x: 22, y: 92, w: 170, fr: [.9, .7, .95, .8, .6, .75] },
+    { t: "linechart", x: 206, y: 90, w: 172, h: 114, vals: [30, 42, 38, 60, 55, 78, 72, 90] },
+  ],
+  s5: [
+    { t: "heading", x: 22, y: 16, size: 28, text: "Room again?" },
+    { t: "heading", x: 22, y: 50, size: 27, text: "Back to your preferred corner." },
+    { t: "rule", x: 22, y: 90 },
+    { t: "lines", x: 22, y: 108, w: 240, fr: [.85, .7, .9, .55] },
+  ],
+  s6: [
+    { t: "kicker", x: 25, y: 42, text: "OBS Studio plugin", logo: "obs-logo.svg" },
+    { t: "wordmark", x: 24, y: 62, text: "obs-sidestep" },
+    { t: "desc", x: 26, y: 114, text: "Moves your camera off slide content." },
+    { t: "repo", x: 26, y: 172, text: "github.com/mitchelloharawild/obs-sidestep" },
+  ],
+};
+
+/* =====================================================================
+   Rendering: build one beat's slide content (static, end-state markup).
+   ===================================================================== */
+const SVGNS = "http://www.w3.org/2000/svg";
+const f1 = n => +n.toFixed(1);
+
+function el(tag, cls, x, y, style = "") {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.style.cssText = `left:${x}px;top:${y}px;${style}`;
+  return e;
+}
+
+function hexSVG(kind) {
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("viewBox", "0 0 104 120");
+  s.setAttribute("aria-hidden", "true");
+  s.setAttribute("class", `hex ${kind}`);
+  s.innerHTML = kind === "camera"
+    ? `<path d="${HEX}" fill="#2b3590" stroke="#fbac27" stroke-width="7" stroke-linejoin="round"/>
+       <circle cx="52" cy="50" r="15" fill="#c3c9f2"/><path d="M24 96 Q52 58 80 96 Z" fill="#c3c9f2"/>`
+    : `<path d="${HEX}" fill="rgba(195,201,242,.28)" stroke="#8d96d6" stroke-width="4" stroke-dasharray="10 8" stroke-linejoin="round"/>`;
+  return s;
+}
+
+const RENDER = {
+  heading(it) {
+    const p = el("p", "abs heading", it.x, it.y, `font-size:${it.size}px`);
+    p.innerHTML = it.text.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+    return p;
+  },
+  rule: it => el("div", "abs rule", it.x, it.y),
+  lines(it) {
+    const g = document.createElement("div");
+    it.fr.forEach((f, i) => g.append(el("div", "abs tline", it.x, it.y + i * 20, `width:${Math.round(it.w * f)}px`)));
+    return g;
+  },
+  bars(it) {
+    const n = it.vals.length, gap = 8, bw = (it.w - gap * (n + 1)) / n, ih = it.h - 3;
+    const rects = it.vals.map((v, i) =>
+      `<rect class="bar" x="${f1(gap + i * (bw + gap))}" y="${f1(ih - ih * v / 100)}" width="${f1(bw)}" height="${f1(ih * v / 100)}" rx="3" fill="${i % 2 ? "#fbac27" : "#2b3590"}"/>`).join("");
+    return svgBox(it, `${rects}<rect x="0" y="${ih}" width="${it.w}" height="3" fill="#b9bfe6"/>`);
+  },
+  linechart(it) {
+    const n = it.vals.length;
+    const pts = it.vals.map((v, i) => [6 + i * (it.w - 12) / (n - 1), it.h - 6 - (it.h - 12) * v / 100]);
+    const d = "M" + pts.map(([a, b]) => `${f1(a)} ${f1(b)}`).join(" L");
+    return svgBox(it, `<rect x="0" y="${it.h - 2}" width="${it.w}" height="2" fill="#b9bfe6"/>
+      <path d="${d}" fill="none" stroke="#2b3590" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+      pts.map(([a, b]) => `<circle cx="${f1(a)}" cy="${f1(b)}" r="3.5" fill="#fbac27"/>`).join(""));
+  },
+  kicker(it) {
+    const p = text("p", "abs kicker", it);
+    if (it.logo) p.insertAdjacentHTML("afterbegin", `<img src="${it.logo}" alt="OBS Studio logo">`);
+    return p;
+  },
+  wordmark: it => text("p", "abs wordmark", it),
+  desc: it => text("p", "abs desc", it),
+  repo: it => text("p", "abs repo", it),
+};
+function text(tag, cls, it) { const p = el(tag, cls, it.x, it.y); p.textContent = it.text; return p; }
+function svgBox(it, inner) {
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("class", "abs chart");
+  s.setAttribute("aria-hidden", "true");
+  s.style.cssText = `left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px`;
+  s.innerHTML = inner;
+  return s;
+}
+
+// The sidestep arc. The label is right-aligned to finish clear of the
+// curve's leftmost point (x ≈ 275 at y ≈ 89), so the stroke never crosses it.
+function arcSVG() {
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("viewBox", "0 0 394 219");
+  s.setAttribute("class", "overlay");
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = `
+    <path class="arc-curve" d="M300 128 C 262 104 272 70 300 62" pathLength="1" fill="none" stroke="#2b3590" stroke-width="2.5" stroke-linecap="round"/>
+    <path class="arc-head" d="M291 56 L301 62 L292 70" pathLength="1" fill="none" stroke="#2b3590" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="arc-label" x="266" y="98" text-anchor="end">sidestep!</text>`;
+  return s;
+}
+
+// "That's you!" (beat 01): the label sits above the camera, right of the first
+// text line; the arrow leaves its right end flat, then curves down onto the
+// middle of the camera's top-right edge, arriving square to that edge.
+// Edge midpoint at BR: (359.3, 127.4); outward normal (.5, -.866).
+const YOU_TIP = [359.3 + .5 * 5, 127.4 - .866 * 5];
+const YOU = { p0: [347, 74], p1: [368, 74], p2: [YOU_TIP[0] + .5 * 30, YOU_TIP[1] - .866 * 30], p3: YOU_TIP,
+  label: [258, 78] };
+function youSVG() {
+  const { p0, p1, p2, p3 } = YOU;
+  const len = Math.hypot(p3[0] - p2[0], p3[1] - p2[1]);
+  const back = [(p2[0] - p3[0]) / len, (p2[1] - p3[1]) / len];   // unit vector back along the tangent
+  const arm = a => { const c = Math.cos(a), s = Math.sin(a);
+    return [f1(p3[0] + 8 * (back[0] * c - back[1] * s)), f1(p3[1] + 8 * (back[0] * s + back[1] * c))]; };
+  const [l, r] = [arm(.55), arm(-.55)];
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("viewBox", "0 0 394 219");
+  s.setAttribute("class", "overlay");
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = `
+    <path class="arc-curve" d="M${p0} C ${p1} ${p2} ${p3}" pathLength="1" fill="none" stroke="#2b3590" stroke-width="2.5" stroke-linecap="round"/>
+    <path class="arc-head" d="M${l} L${p3} L${r}" pathLength="1" fill="none" stroke="#2b3590" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="arc-label" x="${YOU.label[0]}" y="${YOU.label[1]}">That’s you!</text>`;
+  return s;
+}
+
+const camXform = (p, rot = 0, s = 1) => `translate(${p[0]}px,${p[1]}px) rotate(${rot}deg) scale(${s})`;
+
+// Build a beat's slide in its end state; returns handles for the motion.
+function renderBeat(i) {
+  const b = BEATS[i];
+  const slide = document.createElement("div");
+  slide.className = "slide";
+  const items = SLIDES[b.slide].map(it => {
+    const node = RENDER[it.t](it);
+    slide.append(node);
+    return { it, node };
+  });
+  const h = { slide, items };
+  if (b.id === "rest") { h.arc = youSVG(); slide.append(h.arc); }
+  if (b.id === "sidestep") { h.ghost = hexSVG("ghost"); h.arc = arcSVG(); slide.append(h.ghost, h.arc); }
+  if (b.id === "hide") { h.ghost = hexSVG("ghost"); slide.append(h.ghost); }
+  h.camera = hexSVG("camera");
+  slide.append(h.camera);
+  if (b.id === "end" && !CLEAN) {
+    h.replay = document.createElement("button");
+    h.replay.type = "button";
+    h.replay.className = "replay";
+    h.replay.setAttribute("aria-label", "Replay from the start");
+    h.replay.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Replay`;
+    h.replay.onclick = () => replay();
+    slide.append(h.replay);
+  }
+  return h;
+}
+
+/* =====================================================================
+   Motion: a beat's timeline as Web Animations, all with fill "both" so
+   any moment can be seeked to. Delays are ms from the beat's start.
+   ===================================================================== */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function runBeat(i, h) {
+  const A = [];
+  const anim = (node, frames, delay, duration, easing = EASE_OUT) =>
+    A.push(node.animate(frames, { delay, duration: reduced ? 0 : duration, easing, fill: "both" }));
+  const fadeUp = (node, delay, duration = 160) =>
+    anim(node, [{ opacity: 0, transform: "translateY(.18em)" }, { opacity: 1, transform: "none" }], delay, duration);
+  const fadeIn = (node, delay, duration = 200) => anim(node, [{ opacity: 0 }, { opacity: 1 }], delay, duration);
+  const drawX = (node, delay, duration = 240) =>
+    anim(node, [{ transform: "scaleX(0)", transformOrigin: "0 50%" }, { transform: "scaleX(1)", transformOrigin: "0 50%" }], delay, duration);
+  const cam = h.camera, start = BEATS[i].camera;
+
+  // camera's entry state (carried over from the previous beat)
+  if (start) anim(cam, [{ transform: camXform(POS[start.at]), opacity: 1 }, { transform: camXform(POS[start.at]), opacity: 1 }], 0, 0);
+
+  // draw an arc overlay on: curve, then arrowhead, with the label fading in
+  const drawArc = (delay, duration, labelDelay) => {
+    // hidden until it starts drawing: a round cap on a zero-length dash shows as a dot
+    const dash = [{ strokeDasharray: "1 1", strokeDashoffset: 1, opacity: 0 }, { opacity: 1, offset: .02 },
+                  { strokeDasharray: "1 1", strokeDashoffset: 0, opacity: 1 }];
+    anim(h.arc.querySelector(".arc-curve"), dash, delay, duration, EASE_IN_OUT);
+    anim(h.arc.querySelector(".arc-head"), dash, delay + duration - 40, 140, "linear");
+    anim(h.arc.querySelector(".arc-label"), [{ opacity: 0, transform: "translateX(6px)" }, { opacity: 1, transform: "none" }], labelDelay, 300);
+  };
+
+  // straight slide BR → TR, no lean, as the plugin itself moves the source
+  const slideTo = (delay) =>
+    anim(cam, [{ transform: camXform(POS.BR), opacity: 1 }, { transform: camXform(POS.TR), opacity: 1 }], delay, 600, EASE_IN_OUT);
+
+  switch (BEATS[i].id) {
+    case "rest": { // Rest: heading sets on word by word, lines draw, camera pops in
+      const [hd, rule, lines] = h.items.map(x => x.node);
+      const words = [...hd.querySelectorAll(".w")];
+      words.forEach((w, k) => fadeUp(w, k * (80 / Math.max(1, words.length - 1)), 120));
+      drawX(rule, 150, 200);
+      [...lines.children].forEach((ln, k) => drawX(ln, 220 + k * 40, 260));
+      anim(cam, [
+        { transform: camXform(POS.BR, 0, .6), opacity: 0 },
+        { transform: camXform(POS.BR, 0, 1.06), opacity: 1, offset: .65 },
+        { transform: camXform(POS.BR, 0, 1), opacity: 1 },
+      ], 700, 300, "cubic-bezier(.33,1,.68,1)");
+      drawArc(1050, 400, 1150);
+      break;
+    }
+    case "sidestep": { // hard cut, bars grow up under the camera; hold so the overlap
+      // registers, then halfway through it slides up to the clear corner,
+      // leaving a ghost, as the "sidestep!" arc draws on
+      h.items[3].node.querySelectorAll(".bar").forEach((r, k) =>
+        anim(r, [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], k * 12, 200));
+      const t = 2500;
+      slideTo(t);
+      anim(h.ghost, [{ transform: camXform(POS.BR), opacity: 0 }, { transform: camXform(POS.BR), opacity: 1 }], t, 400);
+      drawArc(t, 600, t + 220);
+      break;
+    }
+    case "hide": { // Hide: no room, camera fades out leaving a ghost
+      anim(cam, [{ transform: camXform(POS.TR, 0, 1), opacity: 1 }, { transform: camXform(POS.TR, 0, .85), opacity: 0 }], 300, 300, EASE_IN_OUT);
+      anim(h.ghost, [{ transform: camXform(POS.TR), opacity: 0 }, { transform: camXform(POS.TR), opacity: .5 }], 300, 300);
+      break;
+    }
+    case "return": { // Return: camera comes back to its preferred corner
+      anim(cam, [{ transform: camXform(POS.BR, 0, .85), opacity: 0 }, { transform: camXform(POS.BR, 0, 1), opacity: 1 }], 300, 300);
+      break;
+    }
+    case "end": { // End card: type sets on, camera holds over the line, then slides clear
+      const [kick, mark, desc, repo] = h.items.map(x => x.node);
+      fadeIn(kick, 0, 200);
+      anim(mark, [{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)" }], 100, 400, "linear");
+      fadeUp(desc, 450, 200);
+      fadeUp(repo, 560, 200);
+      if (h.replay) fadeIn(h.replay, 2000, 300);
+      slideTo(1150);
+      break;
+    }
+  }
+  return A;
+}
+
+/* =====================================================================
+   Player: autoplay loop, stepping, seeking, URL options, controls.
+   ===================================================================== */
+const params = new URLSearchParams(location.search);
+const CLEAN = params.has("clean");
+const startBeat = Math.min(N, Math.max(1, parseInt(params.get("beat"), 10) || 1)) - 1;
+if (CLEAN) document.documentElement.classList.add("clean");
+
+const stage = document.getElementById("stage");
+const state = { beat: 0, anims: [], clock: null, autoplay: false };
+
+function crossfadeLayer() {           // the end card's end state, fading out over the first slide
+  const h = renderBeat(LAST);
+  h.slide.classList.add("fade-layer");
+  const A = runBeat(LAST, h);
+  A.forEach(a => { a.pause(); a.currentTime = BEATS[LAST].dur; });
+  return [h.slide, h.slide.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 0 : CROSSFADE, easing: "ease-out", fill: "both" })];
+}
+
+// Render beat i and create its animations (running from local time 0).
+function replay() { state.seeking = false; state.autoplay = true; enter(0, { crossfade: true }); }
+
+function enter(i, { crossfade = false } = {}) {
+  state.anims.forEach(a => a.cancel());
+  if (state.clock) state.clock.onfinish = null;
+  stage.replaceChildren();
+  state.beat = i;
+  const h = renderBeat(i);
+  stage.append(h.slide);
+  state.anims = runBeat(i, h);
+  if (crossfade) { const [layer, a] = crossfadeLayer(); stage.append(layer); a.onfinish = () => layer.remove(); state.anims.push(a); }
+  state.clock = stage.animate([], { duration: BEATS[i].dur });
+  const fill = dots.children[i].querySelector("b");
+  state.anims.push(fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: BEATS[i].dur, fill: "both" }));
+  state.clock.onfinish = () => beatEnded();
+  state.anims.push(state.clock);
+  updateUI();
+}
+
+function beatEnded() {
+  if (!state.autoplay) return;
+  if (state.beat === LAST) { setAutoplay(false); return; }   // play once: stop on the end card
+  enter(state.beat + 1);
+}
+
+function setAutoplay(on) {
+  state.autoplay = on;
+  if (on) {
+    if (state.clock.playState === "finished") {
+      if (state.beat === LAST) { replay(); return; }          // Play on the finished end card starts over
+      beatEnded();
+    }
+    else state.anims.forEach(a => { if (a.playState === "paused") a.play(); });
+  } else {
+    state.anims.forEach(a => { if (a.playState === "running") a.pause(); });
+  }
+  updateUI();
+}
+
+// Stepping pauses autoplay but plays the beat's entrance to its end state.
+function step(i) { state.autoplay = false; enter(((i % N) + N) % N); }
+
+// Deterministic seek on the global loop (ms), for frame-by-frame capture.
+// The 01 cross-fade is included so a recorded loop is seamless.
+function seek(ms) {
+  ms = ((ms % TOTAL) + TOTAL) % TOTAL;
+  let i = LAST; while (STARTS[i] > ms) i--;
+  state.autoplay = false;
+  if (state.beat !== i || !state.seeking) { enter(i, { crossfade: i === 0 }); state.seeking = true; }
+  state.anims.forEach(a => { a.pause(); a.currentTime = ms - STARTS[i]; });
+  updateUI();
+}
+
+/* ---------- controls ---------- */
+const $ = id => document.getElementById(id);
+const dots = $("dots");
+BEATS.forEach((b, i) => {
+  const d = document.createElement("button");
+  d.type = "button";
+  d.setAttribute("aria-label", `Slide ${i + 1} of ${N}: ${b.label}`);
+  d.innerHTML = "<i><b></b></i>";
+  d.onclick = () => { state.seeking = false; step(i); };
+  dots.append(d);
+});
+$("play").onclick = () => { state.seeking = false; setAutoplay(!state.autoplay); };
+
+addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); state.seeking = false; step(state.beat - 1); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); state.seeking = false; step(state.beat + 1); }
+  else if (/^[1-9]$/.test(e.key) && +e.key <= N) { dots.children[+e.key - 1].click(); }
+});
+
+function updateUI() {
+  [...dots.children].forEach((d, k) => {
+    if (k === state.beat) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+    d.classList.toggle("done", k < state.beat);
+  });
+  $("count").innerHTML = `${state.beat + 1}<span class="of">/${N}</span>`;
+  $("play").setAttribute("aria-label", state.autoplay ? "Pause" : "Play");
+  $("play-icon").setAttribute("d", state.autoplay ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z");
+}
+
+function fit() {
+  const vp = $("viewport");
+  const s = Math.min(vp.clientWidth / 1920, vp.clientHeight / 1080);
+  const x = (vp.clientWidth - 1920 * s) / 2, y = (vp.clientHeight - 1080 * s) / 2;
+  stage.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+  Object.assign($("controls").style, { left: `${x}px`, top: `${y}px`, width: `${1920 * s}px`, height: `${1080 * s}px` });
+}
+addEventListener("resize", fit);
+fit();
+
+window.explainer = { seek, step, play: () => setAutoplay(true), pause: () => setAutoplay(false), TOTAL, BEATS, STARTS,
+  get state() { return { beat: state.beat, autoplay: state.autoplay }; } };
+
+const FONTS = ['700 16px Cabin', '600 16px Cabin', '400 16px "PT Sans"'];
+// Start only once the whole frame has stayed on screen for 1 s.
+const visible = new Promise(res => {
+  if (!("IntersectionObserver" in window)) return res();
+  let timer = null;
+  const io = new IntersectionObserver(es => {
+    const full = es[es.length - 1].intersectionRatio >= .99;
+    if (full && !timer) timer = setTimeout(() => { io.disconnect(); res(); }, 1000);
+    else if (!full && timer) { clearTimeout(timer); timer = null; }
+  }, { threshold: [0, .99, 1] });
+  io.observe($("viewport"));
+});
+const logo = new Image(); logo.src = "obs-logo.svg";
+Promise.all([...FONTS.map(f => document.fonts.load(f)), logo.decode()]).catch(() => {}).then(() => {
+  if (params.has("beat")) step(startBeat);
+  else { enter(0); setAutoplay(false); visible.then(() => { if (state.autoplay || state.beat !== 0) return; state.seeking = false; state.autoplay = true; enter(0); }); }
+});
+})();
+</script>
+</body>
+</html>

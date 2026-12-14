@@ -1,63 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mitchelloharawild.com/about.html</loc>
-    <lastmod>2025-11-27T12:38:16.685Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mitchelloharawild.com/blog/tsibbledata/index.html</loc>
-    <lastmod>2026-03-18T12:57:48.215Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mitchelloharawild.com/blog/taipan/index.html</loc>
-    <lastmod>2026-03-18T12:57:35.606Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mitchelloharawild.com/blog/hexwall/index.html</loc>
-    <lastmod>2026-03-18T12:57:13.362Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mitchelloharawild.com/blog/loading-r-packages-in-a-loop/index.html</loc>
-    <lastmod>2026-03-18T12:57:24.693Z</lastmod>
+    <loc>https://mitchelloharawild.com/index.html</loc>
+    <lastmod>2026-03-11T08:21:32.580Z</lastmod>
   </url>
   <url>
     <loc>https://mitchelloharawild.com/blog/vitae-0-2-0/index.html</loc>
     <lastmod>2026-03-18T12:58:23.671Z</lastmod>
   </url>
   <url>
-    <loc>https://mitchelloharawild.com/blog/ggplot2-package-design/index.html</loc>
-    <lastmod>2026-03-18T12:56:57.571Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mitchelloharawild.com/blog.html</loc>
-    <lastmod>2025-11-27T12:38:16.685Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mitchelloharawild.com/blog/vitae/index.html</loc>
-    <lastmod>2026-03-18T12:58:14.189Z</lastmod>
+    <loc>https://mitchelloharawild.com/blog/tsibbledata/index.html</loc>
+    <lastmod>2026-03-18T12:57:48.215Z</lastmod>
   </url>
   <url>
     <loc>https://mitchelloharawild.com/blog/r-dev-day-2026/index.html</loc>
     <lastmod>2026-07-12T06:13:43.464Z</lastmod>
   </url>
   <url>
-    <loc>https://mitchelloharawild.com/blog/user-2018-feature-wall/index.html</loc>
-    <lastmod>2026-07-12T06:34:24.695Z</lastmod>
+    <loc>https://mitchelloharawild.com/blog/loading-r-packages-in-a-loop/index.html</loc>
+    <lastmod>2026-03-18T12:57:24.693Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mitchelloharawild.com/blog/ggplot2-package-design/index.html</loc>
+    <lastmod>2026-03-18T12:56:57.571Z</lastmod>
   </url>
   <url>
     <loc>https://mitchelloharawild.com/blog/fable/index.html</loc>
     <lastmod>2026-03-18T12:56:32.379Z</lastmod>
   </url>
   <url>
-    <loc>https://mitchelloharawild.com/blog/feasts/index.html</loc>
-    <lastmod>2026-03-18T12:56:41.470Z</lastmod>
+    <loc>https://mitchelloharawild.com/blog.html</loc>
+    <lastmod>2025-11-27T12:38:16.685Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mitchelloharawild.com/about.html</loc>
+    <lastmod>2025-11-27T12:38:16.685Z</lastmod>
   </url>
   <url>
     <loc>https://mitchelloharawild.com/blog/erx-cloudflare-dns/index.html</loc>
     <lastmod>2026-03-18T12:56:16.096Z</lastmod>
   </url>
   <url>
-    <loc>https://mitchelloharawild.com/index.html</loc>
-    <lastmod>2026-03-11T08:21:32.580Z</lastmod>
+    <loc>https://mitchelloharawild.com/blog/feasts/index.html</loc>
+    <lastmod>2026-03-18T12:56:41.470Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mitchelloharawild.com/blog/hexwall/index.html</loc>
+    <lastmod>2026-03-18T12:57:13.362Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mitchelloharawild.com/blog/taipan/index.html</loc>
+    <lastmod>2026-03-18T12:57:35.606Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mitchelloharawild.com/blog/user-2018-feature-wall/index.html</loc>
+    <lastmod>2026-07-12T06:34:24.695Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mitchelloharawild.com/blog/vitae/index.html</loc>
+    <lastmod>2026-03-18T12:58:14.189Z</lastmod>
   </url>
 </urlset>

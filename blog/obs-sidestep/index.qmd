@@ -1,0 +1,95 @@
+---
+title: "obs-sidestep: automatically move your camera to unblock slide content"
+description: |
+  obs-sidestep is an OBS Studio plugin that watches your slides and moves the speaker camera to a clear spot, so it never covers content.
+date: '2026-12-14'
+draft: true
+categories:
+  - tools
+  - open source
+  - WOMBAT
+tags:
+  - OBS
+  - livestreaming
+  - recordings
+image: 'obs-sidestep-card.png'
+image-alt: >-
+  Card for the OBS Studio plugin obs-sidestep: "Automatically moves your camera
+  off slide content." It finds free space on every slide, hops to your favourite
+  corner first, hides when there's no room left, and is lightweight and open
+  source (MIT). A drawing of a presentation slide shows a dashed hexagon over the
+  text, where the camera used to be. An arrow labelled "sidestep!" leads to the
+  WOMBAT 2026 hex logo, which has moved into an empty corner.
+citation: false
+resources:
+  - _explainer/index.html
+  - _explainer/obs-logo.svg
+  - _explainer/fonts/*.woff2
+  - obs-sidestep-debug.mp4
+---
+
+If you've ever recorded or streamed a talk with the speaker's camera overlaid on their slides, you'll know the problem: sooner or later the camera ends up sitting right on top of the code, the plot or the punchline.
+
+At [WOMBAT 2025](https://wombat.numbat.space/2025) (the Workshop Organised by the Monash Business Analytics Team) I was organising the event and running the AV, and I spent most of each talk moving the camera by hand whenever a new slide put content underneath it. It took nearly all of my attention, which made it hard to enjoy the talks, and other problems with the recordings went unnoticed until it was too late to fix them.
+
+In preparation for [WOMBAT 2026](https://wombat.numbat.space/2026), I created an OBS plugin to automate it. The [obs-sidestep](https://github.com/mitchelloharawild/obs-sidestep) plugin diligently watched the slides, quickly moving the camera to *sidestep* away from any content. This left me free to enjoy the talks, with spare bandwidth to coordinate the event and fix problems as they arose.
+
+This extra bandwidth ended up being very helpful, as it allowed me to quickly spot that the video started to stutter during the keynote. More concerningly, our broadcasting software was intermittently reporting "encoding overloaded", the same issue that caused audio packet loss in the WOMBAT 2025 recordings and left them unwatchable. Having extensively tested our recordings to prevent the same issue repeating, you can imagine my stress in this moment!
+
+Fortunately the fix was simple, but tricky to find: the culprit was Dolphin (KDE's file manager), which was actively regenerating thumbnails each time OBS wrote more video to disk. The quick-fix was to close the recordings folder (which was left open after our earlier testing).
+
+One thing I didn't expect was how many people noticed and appreciated the camera positioning. The camera moving around was a small detail I assumed nobody would pay attention to, but plenty of attendees came up to ask how it was doing that. Clearly this is a common problem for many, so hopefully the plugin and this post help more people!
+
+## The obs-sidestep plugin
+
+The obs-sidestep plugin provides a filter for [OBS Studio](https://obsproject.com/), the free and open source software for recording and streaming. OBS builds each scene from separate sources, so your slides and your camera are independent layers. obs-sidestep watches the slides (or a screen share), works out where the content is, and moves the camera to a clear spot. When there's nowhere clear, it hides the camera until there is.
+
+```{=html}
+<div style="aspect-ratio: 16 / 9; margin: 1.5rem 0; border: 1px solid #c3c9f2; border-radius: 8px; overflow: hidden;">
+  <iframe src="_explainer/index.html" loading="lazy" style="display: block; width: 100%; height: 100%; border: 0;"
+    title="Animated explainer: a camera overlay on a slide steps out of the way of content, hides when there is no room, and returns to its preferred corner."></iframe>
+</div>
+```
+
+The main settings control how it chooses where the camera goes:
+
+- Set **preferred positions** for the camera, or let it move anywhere on screen.
+- **Hide the camera** when nowhere fits, or keep it in the least busy spot.
+- **Allow placement over** background photos, or limit it to plain backgrounds.
+- **Ignore slide theme content**, like logos and footers, so the camera can cover it.
+
+It's free and open source (MIT licensed), and works on Windows, macOS and Linux.
+
+The best way to see the end result is in the [WOMBAT 2026 recordings on YouTube](https://www.youtube.com/playlist?list=PLQTFWm3Ih5CE), where obs-sidestep looked after the camera for every talk. If you're unsure where to start, maybe you'd like to see my talk introducing [semantically rich temporal data with mixtime](https://www.youtube.com/watch?v=f9x09uE7a4Q&list=PLQTFWm3Ih5CE)!
+
+## Getting started
+
+Download the latest release for Windows, macOS or Linux from [GitHub](https://github.com/mitchelloharawild/obs-sidestep/releases), then in OBS:
+
+1. Add the **Sidestep** filter to your content source (your slides, display capture or window capture).
+2. Choose the scene and the camera source it should move.
+3. Pick your preferred positions.
+
+That's it! The camera will now get out of the way of your content.
+
+![The obs-sidestep filter settings in OBS Studio.](obs-sidestep-settings.png)
+
+The [README](https://github.com/mitchelloharawild/obs-sidestep#readme) covers the remaining settings, such as sensitivity, margins and animation.
+
+## How it works
+
+To find content, it looks for the busy parts of a slide, where the colour changes sharply from one pixel to the next. Text, plots, code and shapes all stand out, while plain background stays quiet. This is a simple form of [edge detection](https://en.wikipedia.org/wiki/Edge_detection). For live demos and screen shares, it can instead look at what has changed recently ([frame differencing](https://en.wikipedia.org/wiki/Foreground_detection)), so the camera stays clear of wherever you're typing or clicking.
+
+Before moving, it waits for a few consistent checks to confirm the slide has really changed. This [hysteresis](https://en.wikipedia.org/wiki/Hysteresis) stops it jittering back and forth during slide transitions and animations.
+
+It's also very light on resources. It analyses a small, downscaled copy of the slide about once a second, and each check takes well under a millisecond, so it won't slow down your stream or recording.
+
+The easiest way to see how obs-sidestep makes its decisions is with its debug overlay, which you can switch on yourself while setting it up. Content is highlighted in red, background images in blue, and each place the camera could go is shown with a score.
+
+{{< video obs-sidestep-debug.mp4 >}}
+
+::: {.figure-caption}
+A demonstration of the debug overlay, with the camera preferring the bottom-right, moving over the background photo when that corner is busy, and hiding when nothing fits.
+:::
+
+Give obs-sidestep a try on [GitHub](https://github.com/mitchelloharawild/obs-sidestep)!

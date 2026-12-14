@@ -3,7 +3,6 @@ title: "obs-sidestep: automatically move your camera to unblock slide content"
 description: |
   obs-sidestep is an OBS Studio plugin that watches your slides and moves the speaker camera to a clear spot, so it never covers content.
 date: '2026-12-14'
-draft: true
 categories:
   - tools
   - open source

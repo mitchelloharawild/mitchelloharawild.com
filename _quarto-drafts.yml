@@ -1,0 +1,4 @@
+# Preview profile: show draft posts.
+# Usage: quarto preview blog/<post>/index.qmd --profile drafts
+website:
+  draft-mode: visible

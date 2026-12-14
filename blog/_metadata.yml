@@ -6,6 +6,8 @@ author:
 image: featured.jpg
 card-style: "summary"
 date-modified: last-modified
+filters:
+  - ../_filters/hide-same-modified.lua
 
 # Evaluation / display options
 freeze: true

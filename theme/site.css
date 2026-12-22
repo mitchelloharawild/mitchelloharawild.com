@@ -30,8 +30,8 @@
 .sharp { --rond: 0; --corner: 2px; }
 
 /* Text */
-/* No scrolling past the ends; soil shows if a browser allows it anyway */
-html { background: var(--earth); overscroll-behavior-y: none; scroll-padding-top: 96px; }
+/* The colour shown when scrolling past the end */
+html { background: var(--earth); scroll-padding-top: 96px; }
 body { padding-top: 0 !important; background: var(--paper); color: var(--ink); font-family: var(--sans); font-variation-settings: "ROND" var(--rond); font-size: 17px; line-height: 1.55; overflow-x: clip; }
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--ink); font-family: inherit; font-weight: 700; line-height: 1.2; }
 h2, .h2 { font-size: 34px; font-weight: 750; line-height: 1.1; letter-spacing: -.01em; border-bottom: 0; }
@@ -68,6 +68,8 @@ blockquote { color: var(--mute); border-left: 3px solid var(--line); }
 
 /* Navbar: the top edge of the panel, which stays when the panel scrolls away */
 #quarto-header { position: sticky; top: 0; height: 0; margin: 0; z-index: 1030; transform: none; }
+/* The colour shown when pulling down past the top */
+#quarto-header::before { content: ""; position: absolute; right: 0; bottom: 100%; left: 0; height: 100vh; background: var(--panel); }
 #quarto-header .navbar { padding: 0; background: var(--panel); border: 0; border-radius: 0 0 20px 20px; }
 #quarto-header .navbar-container { box-sizing: border-box; max-width: 1240px; min-height: 72px; margin: 0 auto; padding: 14px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
 #quarto-header .navbar-brand-container { margin: 0 !important; }

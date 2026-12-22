@@ -1,0 +1,32 @@
+---
+title: Open source
+description: R packages and tools by Mitchell O'Hara-Wild.
+page-layout: full
+toc: false
+body-classes: sharp open-source
+listing:
+  - id: packages
+    contents: ./_data/packages.yml
+    template: _listing/cards.ejs
+    sort: false
+  - id: tools
+    contents: ./_data/tools.yml
+    template: _listing/cards.ejs
+    sort: false
+---
+
+::: {.section-head}
+## R packages
+
+[All packages and documentation](https://pkg.mitchelloharawild.com)
+:::
+
+::: {#packages}
+:::
+
+::: {.section-head}
+## Tools
+:::
+
+::: {#tools}
+:::

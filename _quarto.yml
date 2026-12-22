@@ -19,6 +19,8 @@ website:
     right:
       - text: Blog
         href: blog.qmd
+      - text: Open source
+        href: open-source.qmd
       - text: Slides
         href: https://slides.mitchelloharawild.com
       - text: Papers

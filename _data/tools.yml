@@ -1,0 +1,17 @@
+# Tools on the open source page. `icon` is a Bootstrap icon name.
+- title: obs-sidestep
+  description: OBS plugin that moves your camera off slide content
+  href: https://github.com/mitchelloharawild/obs-sidestep
+  icon: camera-video
+- title: quarto-opr
+  description: Open peer review for Quarto papers
+  href: https://github.com/mitchelloharawild/quarto-opr
+  icon: chat-square-text
+- title: labelync
+  description: Web app for printing labels with Phomemo devices
+  href: https://github.com/mitchelloharawild/labelync
+  icon: printer
+- title: tuiscribe
+  description: Audio transcription in the terminal
+  href: https://github.com/mitchelloharawild/tuiscribe
+  icon: terminal

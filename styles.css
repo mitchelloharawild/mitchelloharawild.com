@@ -6,6 +6,10 @@ img.hex {
   margin: 1rem 1rem;
 }
 
+.open-source { --panel: #0f5e57; }
+.open-source #title-block-header::before { background-image: url("theme/art/panel-open-source.svg"); }
+.open-source .footer::before { background-image: url("theme/art/soil-open-source.svg"); }
+
 /* Posts: the title lines up with the text, over fainter honeycomb */
 .post #title-block-header { padding-top: 124px; padding-bottom: 44px; }
 .post #title-block-header::before { opacity: .35; }
@@ -17,3 +21,19 @@ img.hex {
   .post #title-block-header .quarto-title-banner { display: grid; }
 }
 
+/* Open source */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-top: 56px; padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+section:first-of-type > .section-head, .section-head:first-child { margin-top: 0; }
+.section-head h2, .section-head p { margin: 0; padding: 0; }
+.section-head a { font-weight: 650; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; margin-top: 24px; }
+.project { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-content: center; gap: 4px 20px; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--corner); }
+.project:hover { border-color: var(--accent); }
+.project p { margin: 0; color: var(--mute); font-size: 16px; line-height: 1.4; }
+.project p:nth-child(1) { grid-row: span 2; align-self: center; }
+.project p:nth-child(2) { align-self: end; }
+.project img { display: block; width: 72px; height: auto; }
+.project-icon { display: flex; align-items: center; justify-content: center; width: 72px; height: 83px; color: var(--accent); font-size: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 115'%3E%3Cpath d='M45.7 6Q50 3.5 54.3 6L92.4 28Q96.8 30.5 96.8 35.5L96.8 79.5Q96.8 84.5 92.4 87L54.3 109Q50 111.5 45.7 109L7.6 87Q3.2 84.5 3.2 79.5L3.2 35.5Q3.2 30.5 7.6 28Z' fill='none' stroke='%230F5E57' stroke-width='5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.project a { color: var(--ink); font-size: 24px; font-weight: 750; line-height: 1.1; text-decoration: none; }
+.project { position: relative; }
+.project a::after { content: ""; position: absolute; inset: 0; }

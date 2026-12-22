@@ -1,0 +1,17 @@
+# Packages on the open source page.
+- title: fable
+  description: Forecasting Models for Tidy Time Series
+  href: https://fable.tidyverts.org
+  logo: https://pkg.mitchelloharawild.com/logos/fable.svg
+- title: feasts
+  description: Feature Extraction and Statistics for Time Series
+  href: https://feasts.tidyverts.org
+  logo: https://pkg.mitchelloharawild.com/logos/feasts.svg
+- title: tsibble
+  description: Tidy Temporal Data Frames and Tools
+  href: https://tsibble.tidyverts.org
+  logo: https://pkg.mitchelloharawild.com/logos/tsibble.svg
+- title: tsibbledata
+  description: "Diverse Datasets for 'tsibble'"
+  href: https://tsibbledata.tidyverts.org
+  logo: https://pkg.mitchelloharawild.com/logos/tsibbledata.svg

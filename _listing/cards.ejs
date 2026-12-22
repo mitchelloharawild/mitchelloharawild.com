@@ -1,0 +1,11 @@
+:::: {.cards}
+<% for (const item of items) { %>
+::: {.project}
+<% if (item.logo) { %>![](<%= item.logo %>){fig-alt="<%= item.title %> logo"}<% } else { %>[]{.project-icon .bi .bi-<%= item.icon %>}<% } %>
+
+[<%= item.title %>](<%= item.href ?? item.path %>)
+
+<%= item.description %>
+:::
+<% } %>
+::::

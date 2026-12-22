@@ -1,0 +1,150 @@
+---
+title: ggquiver 1.0.0
+description: 'Curved arrows that follow the vector field, and new arguments for controlling the length, position and heads of arrows.'
+date: '2026-12-22'
+categories:
+  - release
+  - ggplot2
+tags:
+  - cran
+  - package
+  - vector fields
+image: 'storms.png'
+image-alt: 'Map of the Atlantic with curved arrows showing storms moving west, then turning north and east.'
+resources:
+  - _explorer/quiver-explorer.js
+citation:
+  id: oharawild2026ggquiver
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(fig.align = "center", message = FALSE, warning = FALSE)
+```
+
+![](ggquiver.svg){class="hex"}
+
+[ggquiver](https://pkg.mitchelloharawild.com/ggquiver/) adds quiver plots to ggplot2, which show a vector field by drawing an arrow at each position. In version 1.0.0 those arrows can curve to follow the field, and new arguments control their length, position and heads.
+
+The options for adjusting arrows have also been improved, with clearer names. This plot shows what each one does, with the code to draw it in R.
+
+```{=html}
+<script src="_explorer/quiver-explorer.js" defer></script>
+<quiver-explorer curve grid_dim="6" pivot="0.5" scale="1.5">The interactive plot needs JavaScript.</quiver-explorer>
+```
+
+For a full introduction, see the new [Introduction to ggquiver](https://pkg.mitchelloharawild.com/ggquiver/articles/ggquiver.html) vignette.
+
+## Example: the paths of Atlantic storms
+
+`dplyr::storms` records the position of Atlantic storms every 6 hours. The new `turn` aesthetic gives how quickly each vector is turning, so the arrows can bend with a storm's path.
+
+```{r storms-data}
+#| code-fold: true
+#| code-summary: "Code to calculate the velocity and turn rate of storms"
+library(dplyr)
+library(sf)
+atlantic <- "+proj=lcc +lat_1=20 +lat_2=50 +lat_0=30 +lon_0=-60 +units=km"
+world <- st_as_sf(maps::map("world", plot = FALSE, fill = TRUE)) |>
+  filter(ID != "Antarctica")
+
+# Project positions to km, then calculate velocities (km/h) and turn rates (radians/h)
+tracks <- storms |>
+  filter(hour %% 6 == 0) |>
+  st_as_sf(coords = c("long", "lat"), crs = 4326) |>
+  st_transform(atlantic) |>
+  mutate(x = st_coordinates(geometry)[, "X"], y = st_coordinates(geometry)[, "Y"]) |>
+  st_drop_geometry() |>
+  mutate(
+    time = ISOdatetime(year, month, day, hour, 0, 0, tz = "UTC"),
+    hours = as.numeric(difftime(lead(time), lag(time), units = "hours")),
+    dx = x - lag(x), dy = y - lag(y),
+    u = (dx + lead(dx)) / 12, v = (dy + lead(dy)) / 12,
+    turn = atan2(dx * lead(dy) - dy * lead(dx), dx * lead(dx) + dy * lead(dy)) / 6,
+    .by = c(name, year)
+  ) |>
+  filter(hours == 12)
+```
+
+```{r storms-sample, fig.width = 8.5, fig.height = 6.2, fig.alt = "Map of the Atlantic with the tracks of four storms from 2010, each in its own colour. Curved arrows for each day follow the bends in the tracks."}
+library(ggplot2)
+library(ggquiver)
+
+storms_2010 <- tracks |>
+  filter(year == 2010, name %in% c("Danielle", "Igor", "Lisa", "Otto"))
+
+ggplot(storms_2010, aes(x, y, colour = name)) +
+  geom_sf(data = world, fill = "grey85", colour = NA, inherit.aes = FALSE) +
+  geom_point(size = 0.8) +
+  geom_quiver(
+    aes(u = u, v = v, turn = turn), data = filter(storms_2010, hour == 12),
+    curve = TRUE, scale_to = "data", scale = 24, pivot = 0.5, linewidth = 0.8
+  ) +
+  coord_sf(crs = atlantic, xlim = c(-4000, 4700), ylim = c(-2300, 3300)) +
+  labs(colour = "Storm") +
+  theme_void() +
+  theme(legend.position = "bottom")
+```
+
+Each arrow shows 24 hours of movement, centred on the storm's position at midday.
+
+Each storm takes its own path, so drawing all of the almost 700 storms since 1975 gives a tangle of lines. Modelling their velocity shows the path that they usually take.
+
+```{r storms-model}
+#| code-fold: true
+#| code-summary: "Code to model the velocity of storms"
+# Model the usual velocity at each position
+fit_u <- mgcv::gam(u ~ s(x, y, k = 60), data = tracks)
+fit_v <- mgcv::gam(v ~ s(x, y, k = 60), data = tracks)
+storm_velocity <- function(x, y) {
+  position <- data.frame(x, y)
+  list(u = predict(fit_u, position), v = predict(fit_v, position))
+}
+
+# Place arrows on a 500 km grid, where storms are common
+positions <- tracks |>
+  mutate(x = round(x / 500) * 500, y = round(y / 500) * 500) |>
+  count(x, y) |>
+  filter(n >= 20)
+```
+
+The model is given to `geom_quiver()` as the `field`, and `curve = TRUE` bends the arrows to follow it. `normalize = TRUE` draws them all 700 km long, so colour shows the speed instead.
+
+```{r storms, fig.width = 8.5, fig.height = 6.2, fig.alt = "Map of the Atlantic with storm tracks in grey. Curved arrows move slowly west in the tropics, turn north, then speed up towards the north east."}
+ggplot(positions, aes(x, y)) +
+  geom_sf(data = world, fill = "grey85", colour = NA, inherit.aes = FALSE) +
+  geom_path(
+    aes(group = paste(name, year)), data = tracks,
+    colour = "grey60", linewidth = 0.2, alpha = 0.4
+  ) +
+  geom_quiver(
+    aes(colour = after_stat(magnitude)), field = storm_velocity, curve = TRUE,
+    normalize = TRUE, scale_to = "data", scale = 700, pivot = 0.5, linewidth = 0.8
+  ) +
+  scale_colour_viridis_c(end = 0.9) +
+  coord_sf(crs = atlantic, xlim = c(-4000, 4700), ylim = c(-2300, 3300)) +
+  labs(colour = "Speed (km/h)") +
+  theme_void() +
+  theme(legend.position = "bottom", legend.key.width = unit(1.5, "cm"))
+```
+
+Storms are carried west across the tropics, slow down as they turn north, then speed up towards the north east.
+
+## Changes to existing plots
+
+Some plots will look different after updating:
+
+- Arrow lengths can now be compared between facets. Use `scale_to = "panel"` to scale each facet separately, as before.
+- Arrowheads no longer grow with the arrow. Use `head_size = rel(0.5)` for the old proportions.
+- Arrows on date axes no longer snap to whole days, which changed their direction.
+
+See the [changelog](https://pkg.mitchelloharawild.com/ggquiver/news/index.html) for the complete list of changes.
+
+## Installation
+
+ggquiver can be installed from [CRAN](https://cran.r-project.org/package=ggquiver):
+
+```r
+install.packages("ggquiver")
+```
+
+The source code is on [GitHub](https://github.com/mitchelloharawild/ggquiver), where you can also [report issues](https://github.com/mitchelloharawild/ggquiver/issues).

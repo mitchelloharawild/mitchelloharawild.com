@@ -23,15 +23,16 @@
   --comb: #ffc04d;
   --earth: #33281f;
   --spore: #edece9;
-  --gutter: clamp(16px, 4vw, 48px);
+  --gutter: clamp(26px, 4vw, 48px);
   --sans: "Google Sans Flex", "Nunito Sans", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 .sharp { --rond: 0; --corner: 2px; }
 
 /* Text */
-html { scroll-padding-top: 96px; }
-body { padding-top: 16px !important; background: var(--paper); color: var(--ink); font-family: var(--sans); font-variation-settings: "ROND" var(--rond); font-size: 17px; line-height: 1.55; overflow-x: clip; }
+/* No scrolling past the ends; soil shows if a browser allows it anyway */
+html { background: var(--earth); overscroll-behavior-y: none; scroll-padding-top: 96px; }
+body { padding-top: 0 !important; background: var(--paper); color: var(--ink); font-family: var(--sans); font-variation-settings: "ROND" var(--rond); font-size: 17px; line-height: 1.55; overflow-x: clip; }
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--ink); font-family: inherit; font-weight: 700; line-height: 1.2; }
 h2, .h2 { font-size: 34px; font-weight: 750; line-height: 1.1; letter-spacing: -.01em; border-bottom: 0; }
 h3, .h3 { font-size: 25px; }
@@ -66,8 +67,8 @@ blockquote { color: var(--mute); border-left: 3px solid var(--line); }
 .listing-category { color: var(--mute); border-color: #c9c9c1; }
 
 /* Navbar: the top edge of the panel, which stays when the panel scrolls away */
-#quarto-header { position: sticky; top: 0; height: 0; margin: 0 16px; z-index: 1030; transform: none; }
-#quarto-header .navbar { padding: 0; background: var(--panel); border: 0; border-radius: 20px; }
+#quarto-header { position: sticky; top: 0; height: 0; margin: 0; z-index: 1030; transform: none; }
+#quarto-header .navbar { padding: 0; background: var(--panel); border: 0; border-radius: 0 0 20px 20px; }
 #quarto-header .navbar-container { box-sizing: border-box; max-width: 1240px; min-height: 72px; margin: 0 auto; padding: 14px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
 #quarto-header .navbar-brand-container { margin: 0 !important; }
 #quarto-header .navbar-brand { display: flex; align-items: center; height: 44px; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; }
@@ -83,7 +84,7 @@ blockquote { color: var(--mute); border-left: 3px solid var(--line); }
 /* Header panel: Quarto's banner title block, or a .panel of your own.
    Pages with neither only get room for the navbar. */
 body:not(:has(.panel, .quarto-title-banner)) #quarto-content { padding-top: 96px; }
-.panel, #title-block-header:has(.quarto-title-banner) { position: relative; margin: 0 16px; border-radius: 20px; overflow: hidden; background: var(--panel); color: #fff; }
+.panel, #title-block-header:has(.quarto-title-banner) { position: relative; margin: 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--panel); color: #fff; }
 #title-block-header:has(.quarto-title-banner) { box-sizing: border-box; display: block; margin-bottom: 44px; padding: 146px 0 64px; }
 #title-block-header:has(.quarto-title-banner)::before { content: ""; position: absolute; right: 0; top: 80px; width: 620px; height: 244px; background: url("art/panel-home.svg") no-repeat; }
 #title-block-header:has(.quarto-title-banner) > * { position: relative; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
@@ -104,7 +105,7 @@ body:not(:has(.panel, .quarto-title-banner)) #quarto-content { padding-top: 96px
 /* Footer: a meadow over soil */
 .footer { position: relative; margin-top: 40px; border: 0; background: none; color: var(--spore); }
 .footer::before { content: ""; display: block; height: max(190px, 9.5vw); margin-bottom: -1px; background: url("art/soil-home.svg") center bottom / max(2000px, 100vw) auto no-repeat; }
-footer.footer .nav-footer { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 0; padding: 4px max(calc(var(--gutter) + 16px), calc((100% - 1240px) / 2 + var(--gutter))) 12px; background: var(--earth); border: 0; color: var(--spore); font-size: 16px; }
+footer.footer .nav-footer { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 0; padding: 4px max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter))) 12px; background: var(--earth); border: 0; color: var(--spore); font-size: 16px; }
 footer.footer .nav-footer > div { font-size: 16px; flex: 0 1 auto; min-height: 0; padding: 0; text-align: left; }
 .footer .nav-footer-center:not(:has(*)) { display: none; }
 .footer .nav-footer-left { font-weight: 700; }

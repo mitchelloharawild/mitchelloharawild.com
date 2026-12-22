@@ -5,6 +5,7 @@ project:
     - "!blog/*/social*.md"
   resources:
     - CNAME
+    - js/
     - theme/art/
     - theme/fonts/
 

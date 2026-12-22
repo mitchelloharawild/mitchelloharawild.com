@@ -1,27 +1,45 @@
 ---
-title: Mitchell O'Hara-Wild
-about:
-  image: img/square.jpg
-  template: trestles
-  links:
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/mitchelloharawild/
-    - icon: github
-      text: GitHub
-      href: https://github.com/mitchelloharawild/
-    - icon: youtube
-      text: YouTube
-      href: https://www.youtube.com/channel/UC4_Lh5TIQDs5Ox8MklkCZ2A
-    - icon: mortarboard
-      text: Google Scholar
-      href: https://scholar.google.com/citations?user=NVlC6vMAAAAJ
-    - icon: file-earmark-person
-      text: CV
-      href: https://raw.githubusercontent.com/mitchelloharawild/CV/main/CV.pdf
-    - icon: envelope
-      text: Email
-      href: mailto:mail@mitchelloharawild.com
+pagetitle: Mitchell O'Hara-Wild
+description: PhD candidate at Monash University and consultant at Nectric. Data scientist and developer of statistical software.
+page-layout: custom
+title-block-banner: false
+toc: false
+body-classes: home
+listing:
+  id: latest
+  contents: blog
+  template: _listing/latest.ejs
+  sort: "date desc"
+  page-size: 1000
+include-after-body:
+  text: <script type="module" src="js/home.js"></script>
 ---
 
-PhD candidate at Monash University; Consultant at Nectric. Data scientist and developer of statistical software.
+::::: {.panel .hero}
+:::: {.wrap .hero-text}
+# Mitchell [O'Hara-Wild]{.nowrap}
+
+I develop statistical software, mostly for time series and forecasting. Outside of that it's permaculture: bees, mushrooms, chickens and plants.
+
+PhD candidate at Monash University. Consultant at Nectric.
+
+::: {.social}
+[[]{.bi .bi-github}](https://github.com/mitchelloharawild/){title="GitHub" aria-label="GitHub"}
+[[]{.bi .bi-linkedin}](https://www.linkedin.com/in/mitchelloharawild/){title="LinkedIn" aria-label="LinkedIn"}
+[[]{.bi .bi-youtube}](https://www.youtube.com/channel/UC4_Lh5TIQDs5Ox8MklkCZ2A){title="YouTube" aria-label="YouTube"}
+[[]{.bi .bi-mortarboard-fill}](https://scholar.google.com/citations?user=NVlC6vMAAAAJ){title="Google Scholar" aria-label="Google Scholar"}
+[[]{.bi .bi-envelope-fill}](mailto:mail@mitchelloharawild.com){title="Email" aria-label="Email"}
+:::
+::::
+
+:::: {.hero-art}
+![](img/square.jpg){.portrait fig-alt="Mitchell in front of arum lilies"}
+::::
+:::::
+
+::: {.wrap .home-main role="main"}
+## Latest {.no-anchor}
+
+::: {#latest}
+:::
+:::

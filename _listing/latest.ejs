@@ -1,0 +1,38 @@
+<%
+// The newest blog post with its image, then a link to each hub.
+// js/home.js replaces the links with the newest posts (hidden here) and hub items.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const pad = (n) => String(n).padStart(2, "0");
+const escape = (text) => text.replace(/[\\`*_{}\[\]<>$@#|~^'"]/g, "\\$&");
+const day = (item) => {
+  const d = new Date(item.date);
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+};
+const iso = (item) => {
+  const d = new Date(item.date);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+const [feature, ...posts] = items.slice(0, 7);
+%>
+
+:::: {.latest}
+::: {.latest-feature}
+![](<%= feature.image %>){fig-alt="<%= escape(feature['image-alt'] ?? '') %>"}
+
+[<%= day(feature) %> <%= iso(feature).slice(0, 4) %>, blog post]{.latest-meta}
+
+[<%= escape(feature.title) %>](<%= feature.path %>){.latest-feature-title}
+
+<%= feature.description %>
+:::
+
+::: {.latest-list}
+- [[R packages](https://pkg.mitchelloharawild.com){.latest-title} [New releases and documentation]{.latest-meta .latest-subtitle}]{.latest-item data-kind="package"}
+- [[Slides](https://slides.mitchelloharawild.com){.latest-title} [Talks, seminars and workshops]{.latest-meta .latest-subtitle}]{.latest-item data-kind="talk"}
+- [[Papers](https://papers.mitchelloharawild.com){.latest-title} [Publications and where to read them]{.latest-meta .latest-subtitle}]{.latest-item data-kind="paper"}
+- [[Blog](blog.qmd){.latest-title} [All posts]{.latest-meta .latest-subtitle}]{.latest-item data-kind="post"}
+<% for (const item of posts) { %>
+- [[<%= escape(item.title) %>](<%= item.path %>){.latest-title} [Blog post]{.latest-meta .latest-subtitle} [<%= day(item) %>]{.latest-meta .latest-date}]{.latest-item data-kind="post" data-date="<%= iso(item) %>"}
+<% } %>
+:::
+::::

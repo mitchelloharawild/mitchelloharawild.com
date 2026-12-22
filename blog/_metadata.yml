@@ -13,6 +13,8 @@ filters:
 freeze: true
 citation: true
 
+body-classes: post
+
 # blogpost format
 format:
   html:

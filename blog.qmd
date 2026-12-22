@@ -1,5 +1,7 @@
 ---
 title: "Blog"
+page-layout: full
+body-classes: blog-index
 listing:
   contents: blog
   fields: [image, date, title, description, categories, reading-time]

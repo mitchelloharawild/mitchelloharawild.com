@@ -5,20 +5,46 @@ project:
     - "!blog/*/social*.md"
   resources:
     - CNAME
+    - theme/art/
+    - theme/fonts/
 
 website:
   title: Mitchell O'Hara-Wild
   description: "Personal website and blog of Mitchell O'Hara-Wild"
   site-url: "https://mitchelloharawild.com/"
+  search: false
   navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - blog.qmd
+    pinned: true
+    collapse: false
+    right:
+      - text: Blog
+        href: blog.qmd
+      - text: Slides
+        href: https://slides.mitchelloharawild.com
+      - text: Papers
+        href: https://papers.mitchelloharawild.com
+      - text: CV
+        href: https://raw.githubusercontent.com/mitchelloharawild/CV/main/CV.pdf
+  page-footer:
+    left: "Mitchell O'Hara-Wild"
+    right:
+      - text: GitHub
+        href: https://github.com/mitchelloharawild/
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/mitchelloharawild/
+      - text: YouTube
+        href: https://www.youtube.com/channel/UC4_Lh5TIQDs5Ox8MklkCZ2A
+      - text: Google Scholar
+        href: https://scholar.google.com/citations?user=NVlC6vMAAAAJ
+      - text: Email
+        href: mailto:mail@mitchelloharawild.com
 
 format:
   html:
-    theme: cosmo
-    css: styles.css
+    theme: default
+    css:
+      - theme/site.css
+      - styles.css
     toc: true
+    title-block-banner: true
     include-after-body: plausible.html

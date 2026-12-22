@@ -1,8 +1,19 @@
-/* css styles */
-img.hex{
+/* Styles only this site needs; the shared look is in theme/site.css */
+img.hex {
   float: right;
   width: 120px;
   border-radius: 0;
-  -webkit-box-shadow: 0 0;
   margin: 1rem 1rem;
 }
+
+/* Posts: the title lines up with the text, over fainter honeycomb */
+.post #title-block-header { padding-top: 124px; padding-bottom: 44px; }
+.post #title-block-header::before { opacity: .35; }
+.post #title-block-header h1.title { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; }
+@media (min-width: 992px) {
+  .post #title-block-header { display: grid; }
+  .post #title-block-header .quarto-title-meta { grid-column: body-content; }
+  .post #title-block-header > * { width: 100%; max-width: none; padding: 0; }
+  .post #title-block-header .quarto-title-banner { display: grid; }
+}
+

@@ -46,6 +46,7 @@ format:
   html:
     theme: default
     css:
+      - theme/nav.css
       - theme/site.css
       - styles.css
     toc: true

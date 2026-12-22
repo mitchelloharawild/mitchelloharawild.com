@@ -1,16 +1,10 @@
-/* Shared look of mitchelloharawild.com and its hubs: fonts, colours, the header
-   panel that scrolls into a navbar, and the soil footer. Plain CSS over Quarto's
-   cosmo theme. Hubs copy this folder unchanged, and in their
-   own stylesheet set the variables below and the two background images. */
-
-@font-face { font-family: "Google Sans Flex"; font-style: oblique 0deg 10deg; font-weight: 400 800; font-display: swap; src: url("fonts/google-sans-flex-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Google Sans Flex"; font-style: oblique 0deg 10deg; font-weight: 400 800; font-display: swap; src: url("fonts/google-sans-flex-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* The look of page content on mitchelloharawild.com and its hubs: colours, text and
+   the header panel. Plain CSS over Quarto's default and cosmo themes. Load nav.css
+   first. The hubs load both files from mitchelloharawild.com, so a change here
+   reaches them once this site is deployed. */
 
 :root {
   /* Set per site */
-  --panel: #0a3f3a;                          /* header panel and navbar */
   --accent: #0f5e57;                         /* links */
   --rond: 25;                                /* 25 round, 0 sharp */
   --corner: 6px;                             /* 6px round, 2px sharp */
@@ -19,20 +13,13 @@
   --ink: #17181a;
   --mute: #55565b;
   --line: #e2e2dc;
-  --nectar: #ff9000;
   --comb: #ffc04d;
-  --earth: #33281f;
-  --spore: #edece9;
-  --gutter: clamp(26px, 4vw, 48px);
-  --sans: "Google Sans Flex", "Nunito Sans", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 .sharp { --rond: 0; --corner: 2px; }
 
 /* Text */
-/* The colour shown when scrolling past the end */
-html { background: var(--earth); scroll-padding-top: 96px; }
-body { padding-top: 0 !important; background: var(--paper); color: var(--ink); font-family: var(--sans); font-variation-settings: "ROND" var(--rond); font-size: 17px; line-height: 1.55; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-variation-settings: "ROND" var(--rond); font-size: 17px; line-height: 1.55; overflow-x: clip; }
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--ink); font-family: inherit; font-weight: 700; line-height: 1.2; }
 h2, .h2 { font-size: 34px; font-weight: 750; line-height: 1.1; letter-spacing: -.01em; border-bottom: 0; }
 h3, .h3 { font-size: 25px; }
@@ -41,8 +28,7 @@ em, i:not(.bi), cite { font-style: oblique 10deg; }
 b, strong { font-weight: 700; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent); text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .nav-link:focus-visible { outline: 3px solid var(--nectar); outline-offset: 3px; }
-.nav-link:focus-visible { box-shadow: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--nectar); outline-offset: 3px; }
 code, pre, kbd, samp, pre code, code.sourceCode { font-family: var(--mono); font-weight: 500; font-variant-ligatures: none; }
 code:not(.sourceCode) { font-size: .88em; }
 p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) { color: var(--ink); background: #ecece6; border-radius: 3px; }
@@ -66,23 +52,6 @@ blockquote { color: var(--mute); border-left: 3px solid var(--line); }
 .quarto-listing-default .listing-categories { margin: 6px 0 8px; gap: 6px; }
 .listing-category { color: var(--mute); border-color: #c9c9c1; }
 
-/* Navbar: the top edge of the panel, which stays when the panel scrolls away */
-#quarto-header { position: sticky; top: 0; height: 0; margin: 0; z-index: 1030; transform: none; }
-/* The colour shown when pulling down past the top */
-#quarto-header::before { content: ""; position: absolute; right: 0; bottom: 100%; left: 0; height: 100vh; background: var(--panel); }
-#quarto-header .navbar { padding: 0; background: var(--panel); border: 0; border-radius: 0 0 20px 20px; }
-#quarto-header .navbar-container { box-sizing: border-box; max-width: 1240px; min-height: 72px; margin: 0 auto; padding: 14px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; }
-#quarto-header .navbar-brand-container { margin: 0 !important; }
-#quarto-header .navbar-brand { display: flex; align-items: center; height: 44px; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; }
-#quarto-header .navbar-title { color: #fff; font-size: 18px; font-weight: 700; }
-#quarto-header .navbar-collapse { flex: 0 1 auto; display: flex; }
-#quarto-header .navbar-nav { flex-flow: row wrap; gap: 0 clamp(14px, 2vw, 26px); margin: 0 !important; max-height: none; }
-#quarto-header .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0; color: #fff; font-size: 16px; font-weight: 500; }
-#quarto-header .menu-text { padding: 3px 0 1px; border-bottom: 3px solid transparent; }
-#quarto-header .nav-link:hover .menu-text { border-bottom-color: rgba(255, 255, 255, .5); }
-#quarto-header .nav-link.active .menu-text { border-bottom-color: var(--nectar); }
-#quarto-header .quarto-navbar-tools:not(:has(*)), #quarto-header .navbar-toggler { display: none; }
-
 /* Header panel: Quarto's banner title block, or a .panel of your own.
    Pages with neither only get room for the navbar. */
 body:not(:has(.panel, .quarto-title-banner)) #quarto-content { padding-top: 96px; }
@@ -104,22 +73,6 @@ body:not(:has(.panel, .quarto-title-banner)) #quarto-content { padding-top: 96px
 #title-block-header:has(.quarto-title-banner) a { color: #fff; }
 @media (max-width: 1100px) { #title-block-header:has(.quarto-title-banner)::before { opacity: .3; } }
 
-/* Footer: a meadow over soil */
-.footer { position: relative; margin-top: 40px; border: 0; background: none; color: var(--spore); }
-.footer::before { content: ""; display: block; height: max(190px, 9.5vw); margin-bottom: -1px; background: url("art/soil-home.svg") center bottom / max(2000px, 100vw) auto no-repeat; }
-footer.footer .nav-footer { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 0; padding: 4px max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter))) 12px; background: var(--earth); border: 0; color: var(--spore); font-size: 16px; }
-footer.footer .nav-footer > div { font-size: 16px; flex: 0 1 auto; min-height: 0; padding: 0; text-align: left; }
-.footer .nav-footer-center:not(:has(*)) { display: none; }
-.footer .nav-footer-left { font-weight: 700; }
-footer.footer .footer-items { flex-flow: row wrap; gap: 0 24px; margin: 0; padding: 0; }
-footer.footer .nav-item { margin: 0; padding: 0; }
-footer.footer .nav-item .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0; }
-.footer .nav-footer a, .footer .nav-footer p { margin: 0; color: var(--spore); text-decoration: none; }
-.footer .nav-footer a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-
 @media (max-width: 600px) {
-  #quarto-header .navbar-container { min-height: 56px; padding-top: 6px; padding-bottom: 6px; }
-  #quarto-header .navbar-brand-container { width: 100%; }
-  #quarto-header .navbar-brand { height: 30px; }
   #title-block-header:has(.quarto-title-banner) { padding: 124px 0 40px; margin-bottom: 32px; }
 }

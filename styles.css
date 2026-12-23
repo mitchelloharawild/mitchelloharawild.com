@@ -6,12 +6,14 @@ img.hex {
   margin: 1rem 1rem;
 }
 .open-source { --panel: #0f5e57; }
-.open-source #title-block-header::before { background-image: url("theme/art/panel-open-source.svg"); }
-.open-source .footer::before { background-image: url("theme/art/soil-open-source.svg"); }
+.open-source #title-block-header::before { background-image: url("theme/art/panel-open-source.svg?v=de3c20a7"); }
+.open-source .footer::before { background-image: url("theme/art/soil-open-source.svg?v=2395ab19"); }
 
 /* Posts: the title lines up with the text, over fainter honeycomb */
 .post #title-block-header { padding-top: 124px; padding-bottom: 44px; }
-.post #title-block-header::before { opacity: .35; }
+.post #title-block-header::before { right: var(--inset); opacity: .35; }
+/* Page width, so the title's grid matches the text's, and clipped to the inset */
+#title-block-header.quarto-title-block:is(.post *) { margin-left: 0; margin-right: 0; clip-path: inset(0 var(--inset) round var(--round)); }
 .post #title-block-header h1.title { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; }
 @media (min-width: 992px) {
   .post #title-block-header { display: grid; }
@@ -33,12 +35,13 @@ img.hex {
 .social p { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 16px 0 0 -10px; }
 .social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fff; font-size: 24px; line-height: 1; text-decoration: none; }
 .social a:hover { color: #ffc04d; }
-.hero-art { position: absolute; inset: 72px 0 0; overflow: hidden; }
+/* The photo's hexagon ends at the right of the column, and the art runs on past it */
+.hero-art { --right: max(var(--gutter), calc((100% - var(--column)) / 2)); position: absolute; inset: 72px 0 0; overflow: hidden; }
 .hero-text { z-index: 1; pointer-events: none; }
 .hero-text > * { pointer-events: auto; }
-.hero-art::before { content: ""; position: absolute; right: 0; top: 0; width: 1400px; height: 560px; background: url("theme/art/hero.svg"); }
+.hero-art::before { content: ""; position: absolute; right: calc(var(--right) - 676.5px); top: 0; width: 2030px; height: 560px; background: url("theme/art/hero.svg?v=c5388d6a"); }
 .hero-art p { margin: 0; }
-.hero-art .portrait { position: absolute; right: 27.2px; max-width: none; top: 119px; width: 292px; height: 292px; object-fit: cover; clip-path: path("M142.5 10Q146 8 149.5 10L262 75Q265.5 77 265.5 81L265.5 211Q265.5 215 262 217L149.5 282Q146 284 142.5 282L30 217Q26.5 215 26.5 211L26.5 81Q26.5 77 30 75Z"); }
+.hero-art .portrait { position: absolute; right: calc(var(--right) - 19.3px); max-width: none; top: 119px; width: 292px; height: 292px; object-fit: cover; clip-path: path("M142.5 10Q146 8 149.5 10L262 75Q265.5 77 265.5 81L265.5 211Q265.5 215 262 217L149.5 282Q146 284 142.5 282L30 217Q26.5 215 26.5 211L26.5 81Q26.5 77 30 75Z"); }
 #quarto-content > .hero { padding-top: 0; }
 #quarto-content > .home-main { margin: 0 auto; padding-top: 56px; padding-bottom: 20px; }
 .home-main h2 { margin-bottom: 28px; font-size: 38px; }
@@ -99,8 +102,8 @@ section:first-of-type > .section-head, .section-head:first-child { margin-top: 0
   .hero { min-height: 0; }
   .hero-text { padding-top: 96px; padding-bottom: 20px; }
   .hero-art { position: relative; inset: auto; height: 500px; overflow: visible; overflow-x: clip; }
-  .hero-art::before { top: -20px; right: -22px; }
-  .hero-art .portrait { top: 99px; right: 5.2px; }
+  .hero-art::before { top: -20px; }
+  .hero-art .portrait { top: 99px; }
 }
 @media (max-width: 600px) {
   .home #quarto-header.name-hidden .navbar-brand { height: 0; }

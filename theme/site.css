@@ -1,0 +1,78 @@
+/* The look of page content on mitchelloharawild.com and its hubs: colours, text and
+   the header panel. Plain CSS over Quarto's default and cosmo themes. Load nav.css
+   first. The hubs load both files from mitchelloharawild.com, so a change here
+   reaches them once this site is deployed. */
+
+:root {
+  /* Set per site */
+  --accent: #0f5e57;                         /* links */
+  --rond: 25;                                /* 25 round, 0 sharp */
+  --corner: 6px;                             /* 6px round, 2px sharp */
+  /* Common to every site */
+  --paper: #f7f7f4;
+  --ink: #17181a;
+  --mute: #55565b;
+  --line: #e2e2dc;
+  --comb: #ffc04d;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+.sharp { --rond: 0; --corner: 2px; }
+
+/* Text */
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-variation-settings: "ROND" var(--rond); font-size: 17px; line-height: 1.55; overflow-x: clip; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--ink); font-family: inherit; font-weight: 700; line-height: 1.2; }
+h2, .h2 { font-size: 34px; font-weight: 750; line-height: 1.1; letter-spacing: -.01em; border-bottom: 0; }
+h3, .h3 { font-size: 25px; }
+h4, .h4 { font-size: 20px; }
+em, i:not(.bi), cite { font-style: oblique 10deg; }
+b, strong { font-weight: 700; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--nectar); outline-offset: 3px; }
+code, pre, kbd, samp, pre code, code.sourceCode { font-family: var(--mono); font-weight: 500; font-variant-ligatures: none; }
+code:not(.sourceCode) { font-size: .88em; }
+p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) { color: var(--ink); background: #ecece6; border-radius: 3px; }
+div.sourceCode { background: #fff; border: 1px solid var(--line); border-radius: var(--corner); }
+#quarto-appendix, #quarto-appendix.default { background: none; }
+blockquote { color: var(--mute); border-left: 3px solid var(--line); }
+.wrap { box-sizing: border-box; width: 100%; max-width: 1240px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* Table of contents and listings */
+#TOC, .quarto-listing-category { font-size: 16px; }
+.sidebar nav[role="doc-toc"] > ul li > a { color: var(--mute); }
+.sidebar nav[role="doc-toc"] > ul li > a.active, .sidebar nav[role="doc-toc"] > ul li > a:hover { color: var(--accent) !important; border-left-color: var(--accent) !important; }
+.sidebar.margin-sidebar { top: 88px; }
+.quarto-listing-category .category { color: var(--mute); }
+.quarto-listing-category .category:hover, .quarto-listing-category .category.active { color: var(--accent); }
+.quarto-listing-default .quarto-post { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.quarto-listing-default .listing-title, .quarto-listing-default .listing-title a { color: var(--ink); font-size: 23px; font-weight: 700; line-height: 1.2; }
+.quarto-listing-default .thumbnail-image { border-radius: var(--corner); }
+.quarto-listing-default .metadata, .quarto-listing-default .metadata a, .quarto-listing-default .metadata div { font-family: var(--sans); color: var(--mute); font-size: 16px; }
+.quarto-listing-default .listing-categories .listing-category { padding: 1px 8px; font-size: 14px !important; text-transform: none !important; }
+.quarto-listing-default .listing-categories { margin: 6px 0 8px; gap: 6px; }
+.listing-category { color: var(--mute); border-color: #c9c9c1; }
+
+/* Header panel: Quarto's banner title block, or a .panel of your own.
+   Pages with neither only get room for the navbar. */
+body:not(:has(.panel, .quarto-title-banner)) #quarto-content { padding-top: 96px; }
+.panel, #title-block-header:has(.quarto-title-banner) { position: relative; margin: 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--panel); color: #fff; }
+#title-block-header:has(.quarto-title-banner) { box-sizing: border-box; display: block; margin-bottom: 44px; padding: 146px 0 64px; }
+#title-block-header:has(.quarto-title-banner)::before { content: ""; position: absolute; right: 0; top: 80px; width: 620px; height: 244px; background: url("art/panel-home.svg") no-repeat; }
+#title-block-header:has(.quarto-title-banner) > * { position: relative; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+#title-block-header:has(.quarto-title-banner) .quarto-title-banner { display: block; margin: 0 auto; background: none; color: #fff; }
+#title-block-header:has(.quarto-title-banner) .quarto-title { display: block; margin: 0; }
+#title-block-header:has(.quarto-title-banner) h1.title { margin: 0; max-width: 18em; color: #fff; font-size: clamp(48px, 7vw, 88px); font-weight: 750; line-height: 1; letter-spacing: -.02em; }
+#title-block-header:has(.quarto-title-banner) .description { max-width: 34em; padding-top: 18px; font-size: 20px; line-height: 1.45; }
+#title-block-header:has(.quarto-title-banner) .description p { margin: 0; }
+#title-block-header:has(.quarto-title-banner) .quarto-categories { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+#title-block-header:has(.quarto-title-banner) .quarto-category, .listing-category { padding: 2px 9px; border: 1px solid currentColor; border-radius: var(--corner); font-size: 14px; line-height: 1.4; text-transform: none; }
+#title-block-header:has(.quarto-title-banner) .quarto-category { opacity: .85; }
+#title-block-header:has(.quarto-title-banner) .quarto-title-meta { margin-top: 24px; color: #fff; }
+#title-block-header:has(.quarto-title-banner) .quarto-title-meta-heading { font-size: 14px; text-transform: none; opacity: .8; }
+#title-block-header:has(.quarto-title-banner) .quarto-title-meta-contents { font-size: 16px; }
+#title-block-header:has(.quarto-title-banner) a { color: #fff; }
+@media (max-width: 1100px) { #title-block-header:has(.quarto-title-banner)::before { opacity: .3; } }
+
+@media (max-width: 600px) {
+  #title-block-header:has(.quarto-title-banner) { padding: 124px 0 40px; margin-bottom: 32px; }
+}

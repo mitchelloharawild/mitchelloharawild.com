@@ -1,7 +1,31 @@
 [
   {
+    "listing": "/open-source.html",
+    "items": []
+  },
+  {
     "listing": "/blog.html",
     "items": [
+      "/blog/ggquiver-1-0-0/index.html",
+      "/blog/obs-sidestep/index.html",
+      "/blog/r-dev-day-2026/index.html",
+      "/blog/erx-cloudflare-dns/index.html",
+      "/blog/ggplot2-package-design/index.html",
+      "/blog/fable/index.html",
+      "/blog/feasts/index.html",
+      "/blog/vitae-0-2-0/index.html",
+      "/blog/tsibbledata/index.html",
+      "/blog/vitae/index.html",
+      "/blog/taipan/index.html",
+      "/blog/user-2018-feature-wall/index.html",
+      "/blog/hexwall/index.html",
+      "/blog/loading-r-packages-in-a-loop/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/blog/ggquiver-1-0-0/index.html",
       "/blog/obs-sidestep/index.html",
       "/blog/r-dev-day-2026/index.html",
       "/blog/erx-cloudflare-dns/index.html",

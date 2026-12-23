@@ -11,7 +11,9 @@ img.hex {
 
 /* Posts: the title lines up with the text, over fainter honeycomb */
 .post #title-block-header { padding-top: 124px; padding-bottom: 44px; }
-.post #title-block-header::before { opacity: .35; }
+.post #title-block-header::before { right: var(--inset); opacity: .35; }
+/* Page width, so the title's grid matches the text's, and clipped to the inset */
+#title-block-header.quarto-title-block:is(.post *) { margin-left: 0; margin-right: 0; clip-path: inset(0 var(--inset) round var(--round)); }
 .post #title-block-header h1.title { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.05; }
 @media (min-width: 992px) {
   .post #title-block-header { display: grid; }

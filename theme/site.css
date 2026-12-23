@@ -35,13 +35,13 @@ p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) { co
 div.sourceCode { background: #fff; border: 1px solid var(--line); border-radius: var(--corner); }
 #quarto-appendix, #quarto-appendix.default { background: none; }
 blockquote { color: var(--mute); border-left: 3px solid var(--line); }
-.wrap { box-sizing: border-box; width: 100%; max-width: 1240px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--column) + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
 /* Table of contents and listings */
 #TOC, .quarto-listing-category { font-size: 16px; }
 .sidebar nav[role="doc-toc"] > ul li > a { color: var(--mute); }
 .sidebar nav[role="doc-toc"] > ul li > a.active, .sidebar nav[role="doc-toc"] > ul li > a:hover { color: var(--accent) !important; border-left-color: var(--accent) !important; }
-.sidebar.margin-sidebar { top: 88px; }
+.sidebar.margin-sidebar { top: calc(var(--inset) + 80px); }
 .quarto-listing-category .category { color: var(--mute); }
 .quarto-listing-category .category:hover, .quarto-listing-category .category.active { color: var(--accent); }
 .quarto-listing-default .quarto-post { padding: 24px 0; border-bottom: 1px solid var(--line); }
@@ -55,10 +55,10 @@ blockquote { color: var(--mute); border-left: 3px solid var(--line); }
 /* Header panel: Quarto's banner title block, or a .panel of your own.
    Pages with neither only get room for the navbar. */
 body:not(:has(.panel, .quarto-title-banner)) #quarto-content { padding-top: 96px; }
-.panel, #title-block-header:has(.quarto-title-banner) { position: relative; margin: 0; border-radius: 0 0 20px 20px; overflow: hidden; background: var(--panel); color: #fff; }
+.panel, #title-block-header:has(.quarto-title-banner) { --gutter: var(--pad); position: relative; margin: 0 var(--inset); border-radius: var(--round); overflow: hidden; background: var(--panel); color: #fff; }
 #title-block-header:has(.quarto-title-banner) { box-sizing: border-box; display: block; margin-bottom: 44px; padding: 146px 0 64px; }
 #title-block-header:has(.quarto-title-banner)::before { content: ""; position: absolute; right: 0; top: 80px; width: 620px; height: 244px; background: url("art/panel-home.svg") no-repeat; }
-#title-block-header:has(.quarto-title-banner) > * { position: relative; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+#title-block-header:has(.quarto-title-banner) > * { position: relative; box-sizing: border-box; max-width: calc(var(--column) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 #title-block-header:has(.quarto-title-banner) .quarto-title-banner { display: block; margin: 0 auto; background: none; color: #fff; }
 #title-block-header:has(.quarto-title-banner) .quarto-title { display: block; margin: 0; }
 #title-block-header:has(.quarto-title-banner) h1.title { margin: 0; max-width: 18em; color: #fff; font-size: clamp(48px, 7vw, 88px); font-weight: 750; line-height: 1; letter-spacing: -.02em; }

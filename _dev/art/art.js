@@ -17,8 +17,14 @@ function hero(P={bg:C.mask,trace:C.trace}){const W=1400,H=560,R=50,rand=rng(11);
  const free=[];on.filter(c=>c.d>-.75).forEach(c=>{const p=I(c.cx-R*SX*2,c.cy);if(near(c.cx-R*SX*2,c.cy)||on.some(q=>Math.hypot(q.cx-(c.cx-R*SX*2),q.cy-c.cy)<R))return;occ.delete(p.join());free.push([...p,[-SX,c.cy<H/2?-.5:.5]])});
  const ch=grow({seeds:free,g:[-.75,0],s:h,ox:px,oy:py,box:[470,14,W,H-14],steps:30,branch:.1,rand,occ,keep:1.7,len:34}).map((c,i,a)=>c.par<0&&c.p.length<5&&!a.some(d=>d.par===i)?{...c,p:[]}:c);
  const r=draw(ch,0,{s:h,w:6,pad:8});ch.filter(c=>c.par<0&&c.p.length>1).forEach(c=>{const[x,y]=c.p[0],g=q=>`M${f1(x-q)} ${f1(y)}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`;r.pads+=g(8);r.holes+=g(3.4)});
+ // right of the photo: the comb ends raggedly and traces run on to the edge
+ const w=2030,rr=rng(5),RC=[];for(let a=1;a<=9;a++)for(let b=-9;b<=9;b++){const cx=px+(a+(Math.abs(b)%2)/2)*R*SX*2,cy=py+b*R*1.5;if(cx<=W+R||cy<R*.95||cy>H+R)continue;const d=(cx-px)/R/1.73-(3.1+1.1*Math.sin(b*1.7+1)+.7*Math.sin(b*2.9));if(d>.3)continue;RC.push({cx,cy,d});const u=rr();o+=`<path d="${hexPath(cx,cy,R-5,3)}" fill="${u<.13?C.nectar:u<.2?C.comb:'none'}" stroke="${u>=.13&&u<.2?C.comb:C.nectar}" stroke-width="4" stroke-linejoin="round"></path>`}
+ const all=[...on,...RC],occR=new Set();for(let i=-10;i<50;i++)for(let j=-30;j<30;j++){const[x,y]=pt(i,j,h,px,py);if(all.some(c=>Math.hypot(c.cx-x,c.cy-y)<R*1.5))occR.add(i+','+j)}
+ const seedR=[];all.filter(c=>c.cx>px+R*3&&!all.some(q=>Math.abs(q.cy-c.cy)<1&&q.cx>c.cx)).forEach(c=>{const p=I(c.cx+R*SX*2,c.cy);occR.delete(p.join());seedR.push([...p,[SX,c.cy<H/2?-.5:.5]])});
+ const cr=grow({seeds:seedR,g:[.75,0],s:h,ox:px,oy:py,box:[px,14,w-14,H-14],steps:30,branch:.1,rand:rr,occ:occR,keep:1.7,len:34}).map((c,i,a)=>c.par<0&&c.p.length<5&&!a.some(d=>d.par===i)?{...c,p:[]}:c);
+ const r2=draw(cr,0,{s:h,w:6,pad:8});cr.filter(c=>c.par<0&&c.p.length>1).forEach(c=>{const[x,y]=c.p[0],g=q=>`M${f1(x-q)} ${f1(y)}a${q} ${q} 0 1 0 ${2*q} 0a${q} ${q} 0 1 0 ${-2*q} 0Z`;r2.pads+=g(8);r2.holes+=g(3.4)});
  const pr=146;
- return{W,H,px,py,pr,svg:`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true" style="display: block">${svgLines(r,P.trace,P.pad||C.comb,P.bg)}${o}<path d="${hexPath(px,py,pr-2,5)}" fill="${P.bg}" stroke="${C.nectar}" stroke-width="4"></path></svg>`}}
+ return{W:w,H,px,py,pr,svg:`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" aria-hidden="true" style="display: block">${svgLines(r,P.trace,P.pad||C.comb,P.bg)}${svgLines(r2,P.trace,P.pad||C.comb,P.bg)}${o}<path d="${hexPath(px,py,pr-2,5)}" fill="${P.bg}" stroke="${C.nectar}" stroke-width="4"></path></svg>`}}
 const HA=hero();
 // ---- soil band: threads at the left become traces at the right
 // small drawings, standing on (0, 0) and facing right

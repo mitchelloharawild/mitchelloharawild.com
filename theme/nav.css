@@ -40,7 +40,7 @@ body { padding-top: var(--inset) !important; }
 #quarto-header .navbar-brand { display: flex; align-items: center; height: 44px; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; }
 #quarto-header .navbar-title { color: #fff; font-size: 18px; font-weight: 700; }
 #quarto-header .navbar-collapse { flex: 0 1 auto; display: flex; }
-#quarto-header .navbar-nav { flex-flow: row wrap; gap: 0 clamp(14px, 2vw, 26px); margin: 0 !important; max-height: none; }
+#quarto-header .navbar-nav { flex-flow: row wrap; justify-content: flex-end; gap: 0 clamp(14px, 2vw, 26px); margin: 0 0 0 auto !important; max-height: none; }
 #quarto-header .nav-link { display: flex; align-items: center; min-height: 44px; padding: 0; color: #fff; font-size: 16px; font-weight: 500; }
 #quarto-header .menu-text { padding: 3px 0 1px; border-bottom: 3px solid transparent; }
 #quarto-header .nav-link:hover .menu-text { border-bottom-color: rgba(255, 255, 255, .5); }

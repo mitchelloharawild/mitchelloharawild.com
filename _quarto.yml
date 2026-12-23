@@ -1,5 +1,6 @@
 project:
   type: website
+  post-render: _scripts/version-assets.ts
   render:
     - "*.qmd"
     - "!blog/*/social*.md"

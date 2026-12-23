@@ -9,6 +9,8 @@ tags:
   - library
   - package
   - loop
+image: 'featured.png'
+image-alt: 'R console where library(pkg) in a for loop gives the error: there is no package called ‘pkg’.'
 feature: 'pkg_loop.png'
 feature_alt: 'Example NSE problem'
 citation:

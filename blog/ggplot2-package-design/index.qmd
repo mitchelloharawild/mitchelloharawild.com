@@ -11,7 +11,8 @@ tags:
   - time series
 execute:
   cache: true
-image-alt: 'Drawing of a package'
+image: 'featured.png'
+image-alt: 'A seasonal plot split in half. The left has the default gg_season() style, the right restyles the same lines with ggplot() to highlight 1973.'
 citation:
   id: oharawild2024ggplotdesign
 ---

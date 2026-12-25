@@ -21,8 +21,8 @@ website:
     right:
       - text: Blog
         href: blog.qmd
-      - text: Open source
-        href: open-source.qmd
+      - text: R packages
+        href: https://pkg.mitchelloharawild.com
       - text: Slides
         href: https://slides.mitchelloharawild.com
       - text: Papers
